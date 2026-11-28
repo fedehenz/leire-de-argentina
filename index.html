@@ -200,6 +200,44 @@ footer p{margin:0;max-width:60ch}
   .post.feature .post-txt{grid-column:1}
 }
 @media (prefers-reduced-motion:reduce){.post details summary::after{transition:none}}
+
+/* Blog: cada nota abre en su propia página, con botones para compartir */
+.post h3 a{color:inherit;text-decoration:none}
+.post h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.post>img{cursor:pointer}
+.post .leer{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;margin-top:4px;border:1.5px solid var(--wine);border-radius:999px;color:var(--wine);font:700 12px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;box-sizing:border-box;justify-self:start;align-self:start;width:max-content}
+.post .leer::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg)}
+.post .leer:hover{background:var(--chip)}
+@media (max-width:820px){.post>.leer{grid-column:1 / -1}}
+#nota{background:var(--bg);padding:56px 0 72px}
+#nota .wrap{max-width:760px}
+#nota .volver{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--wine);font:700 12px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+#nota .meta{display:block;margin-top:20px;font:600 12px/1.4 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+#nota h1{font:600 clamp(32px,5vw,50px)/1.12 var(--f-head);color:var(--fg);margin:14px 0 0;text-wrap:balance}
+#nota .lead{font-size:21px;line-height:1.55;color:var(--muted);margin:18px 0 0;max-width:60ch}
+#nota .nota-img{margin:28px 0 0}
+#nota .nota-img img{display:block;width:100%;max-height:640px;object-fit:cover;border-radius:6px}
+#nota .nota-body{font-size:19px;line-height:1.75;color:var(--fg);margin-top:32px}
+#nota .nota-body p{margin:0 0 20px}
+#nota .nota-body a{color:var(--wine);font-weight:600}
+#nota .nota-body .post-video{max-width:none;margin:0 0 28px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+.share .lbl{font:700 12px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:600 15px/1 var(--f-body);text-decoration:none;cursor:pointer;box-sizing:border-box}
+.share a:hover,.share button:hover{border-color:var(--wine);color:var(--wine)}
+.share .wa{background:#7A1A21;border-color:#7A1A21;color:#fff}
+.share .wa:hover{background:#5C1218;color:#fff}
+.share .ok{border-color:var(--wine);color:var(--wine)}
+#nota .share.end{margin-top:12px;padding-top:28px;border-top:1px solid var(--line)}
+#nota .mas{margin-top:48px}
+#nota .mas h2{font:600 26px/1.2 var(--f-head);margin:0 0 8px}
+#nota .mas ul{list-style:none;margin:0;padding:0}
+#nota .mas li{border-top:1px solid var(--line)}
+#nota .mas a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;text-decoration:none;color:var(--fg)}
+#nota .mas img{width:96px;aspect-ratio:1;object-fit:cover;border-radius:4px}
+#nota .mas small{display:block;font:600 11px/1.4 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+#nota .mas strong{font:600 19px/1.3 var(--f-head)}
+#nota .mas a:hover strong{color:var(--wine)}
 </style>
 
 <nav class="nav" aria-label="Secciones">
@@ -234,6 +272,20 @@ footer p{margin:0;max-width:60ch}
   </div>
 </header>
 
+<article id="nota" hidden aria-live="polite">
+  <div class="wrap">
+    <a class="volver" href="#notas">&larr; Todas las noticias</a>
+    <span class="meta" id="n-meta"></span>
+    <h1 id="n-title"></h1>
+    <p class="lead" id="n-lead"></p>
+    <div class="share" id="n-share-top"></div>
+    <figure class="nota-img" id="n-fig"><img id="n-img" alt=""></figure>
+    <div class="nota-body" id="n-body"></div>
+    <div class="share end" id="n-share-end"></div>
+    <div class="mas"><h2>Más noticias</h2><ul id="n-mas"></ul></div>
+  </div>
+</article>
+
 <main>
 <section id="fechas">
   <div class="wrap">
@@ -261,109 +313,131 @@ footer p{margin:0;max-width:60ch}
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Noticias y novedades</p><h2>Lo último</h2></div>
-      <p>Lo que pasa con Leire y con el club, actualizado al 27 de noviembre de 2026.</p>
+      <p>Lo que pasa con Leire y con el club, actualizado al 28 de noviembre de 2026.</p>
     </div>
     <div class="posts">
-      <article class="post feature">
-        <img src="img/nota-los40.jpg" alt="Leire en el photocall de LOS40 Music Awards Santander 2026" style="object-position:50% 15%">
+      <article class="post feature" data-slug="que-viene-para-leire-en-2027">
+        <img src="img/noche-aquella-nina.jpg" alt="Afiche de La noche de aquella niña: Leire de perfil, Palacio Vistalegre, Madrid, 17 de abril de 2027" style="object-position:50% 30%">
         <div class="post-txt">
+          <span class="meta">Gira · Cadena 100 · 28 nov 2026 · Afiche oficial</span>
+          <h3><a href="#nota/que-viene-para-leire-en-2027">Qué viene para Leire en 2027</a></h3>
+          <p>Terminó la gira por México y Cadena 100 repasa lo que se viene: el gran cierre en el Palacio Vistalegre de Madrid y música nueva.</p>
+        <a class="leer" href="#nota/que-viene-para-leire-en-2027">Leer nota</a>
+        <div class="body" hidden>
+            <p>El 15 de noviembre Leire se bajó del escenario de Mérida y cerró las nueve fechas de Aquella Niña Tour en México. Con eso, la gira de <em>Historias de Aquella Niña</em> ya suma entre 60 y 70 shows entre España y América.</p>
+            <p>Ahora llega lo que Cadena 100 llama el punto y seguido de su carrera solista. La próxima cita ya tiene fecha: el 17 de abril de 2027 Leire presenta "La noche de aquella niña" en el Palacio Vistalegre de Madrid, el concierto con el que va a cerrar el círculo de la gira.</p>
+            <p>Mientras tanto, como ella misma le contó a Cadena 100, vuelve a España a descansar y después se sienta a componer canciones nuevas.</p>
+            <p><a href="https://www.cadena100.es/musica/noticias/leire-martinez-historias-nina-esperar-2027-concierto-cierre-circulo-perfecto-20261128_158749.html" target="_blank" rel="noopener">Leé la nota completa en Cadena 100</a></p>
+          </div>
+        </div>
+      </article>
+      <article class="post" data-slug="los40-music-awards-2026">
+        <img src="img/nota-los40.jpg" alt="Leire en el photocall de LOS40 Music Awards Santander 2026" style="object-position:50% 15%">
           <span class="meta">Premios · LOS40 Music Awards · 20 nov 2026 · Foto: Europa Press</span>
-          <h3>Historias de Aquella Niña, nominado a Mejor Álbum en LOS40</h3>
-          <p>Leire estuvo en la gala de LOS40 Music Awards Santander 2026 en Barcelona, donde su primer disco solista compitió como Mejor Álbum de España.</p>
-          <figure class="post-video">
-            <video src="leire-los40.mp4" poster="img/leire-los40-poster.jpg" controls playsinline preload="none" aria-label="Leire hablando en la alfombra de LOS40 Music Awards"></video>
-            <figcaption>Leire en la alfombra de LOS40 · Video: Europa Press</figcaption>
-          </figure>
-          <details><summary>Leer nota</summary><div class="body">
+          <h3><a href="#nota/los40-music-awards-2026">Historias de Aquella Niña, nominado a Mejor Álbum en LOS40</a></h3>
+          <p>Leire estuvo en la gala de LOS40 Music Awards Santander 2026 en Barcelona, donde su primer disco solista compitió como Mejor Álbum de España. Adentro, el video de Leire en la alfombra.</p>
+        <a class="leer" href="#nota/los40-music-awards-2026">Leer nota</a>
+        <div class="body" hidden>
+            <figure class="post-video">
+              <video src="leire-los40.mp4" poster="img/leire-los40-poster.jpg" controls playsinline preload="none" aria-label="Leire hablando en la alfombra de LOS40 Music Awards"></video>
+              <figcaption>Leire en la alfombra de LOS40 · Video: Europa Press</figcaption>
+            </figure>
             <p>El 20 de noviembre, en el Palau Sant Jordi de Barcelona, se entregaron los LOS40 Music Awards Santander 2026. <em>Historias de Aquella Niña</em> estuvo nominado a Mejor Álbum en la categoría España, junto a discos de Rosalía, Pablo Alborán, Quevedo, Nil Moliner y Bad Gyal.</p>
             <p>En la alfombra roja, Leire dijo a Europa Press que la nominación era "un orgullo" y bromeó con que iba a aplaudir a Rosalía cuando recibiera el premio. Para ella, estar en una de las categorías más importantes con su primer trabajo solista ya es un logro.</p>
             <p>Ante la pregunta por las últimas declaraciones de sus excompañeros de La Oreja de Van Gogh, fue clara: es un tema del que ya se desvinculó y hace tiempo que pasó página.</p>
             <p><a href="https://www.infobae.com/america/agencias/2026/11/22/leire-martinez-tajante-sobre-su-salida-de-la-oreja-de-van-gogh-es-un-tema-del-que-ya-me-desvinculo-totalmente/" target="_blank" rel="noopener">Leé la nota completa en Infobae (Europa Press)</a></p>
-          </div></details>
-        </div>
+          </div>
       </article>
-      <article class="post">
+      <article class="post" data-slug="leire-apoyo-a-edurne">
         <img src="img/nota-edurne.jpg" alt="Edurne y Leire cantando juntas en un escenario" style="object-position:50% 30%">
         <span class="meta">Actualidad · 25 nov 2026 · Foto: El Distrito</span>
-        <h3>Leire, a Edurne: "Sabe que me tiene para lo que quiera"</h3>
+        <h3><a href="#nota/leire-apoyo-a-edurne">Leire, a Edurne: "Sabe que me tiene para lo que quiera"</a></h3>
         <p>Leire salió a abrazar públicamente a su amiga Edurne y volvió a pedir que se terminen los mensajes de odio en redes.</p>
-        <details><summary>Leer nota</summary><div class="body">
+        <a class="leer" href="#nota/leire-apoyo-a-edurne">Leer nota</a>
+        <div class="body" hidden>
           <p>Después de que se conociera la separación de Edurne y David de Gea, Leire le mostró todo su apoyo: dijo que la abraza porque la ama y que Edurne sabe que la tiene para lo que necesite.</p>
           <p>También rechazó el acoso digital y pidió desterrar los mensajes destructivos de las redes. Para Leire, odiar es algo terrible que solo genera cosas malas.</p>
           <p>Leire y Edurne son amigas y compañeras: juntas grabaron "No se me da bien odiarte", que está en <em>Historias de Aquella Niña</em>.</p>
           <p><a href="https://eldistrito.es/leire-martinez-apoyo-edurne-ruptura-david-de-gea/" target="_blank" rel="noopener">Leé la nota completa en El Distrito</a></p>
-        </div></details>
+        </div>
       </article>
-      <article class="post">
+      <article class="post" data-slug="leire-piensa-en-componer">
         <img src="img/nota-cadena100.jpg" alt="Leire sonriendo en el escenario con vestido blanco, en blanco y negro" style="object-position:68% 30%">
         <span class="meta">Entrevista · Cadena 100 · 12 nov 2026 · Foto: Cadena 100</span>
-        <h3>Leire ya piensa en componer música nueva</h3>
+        <h3><a href="#nota/leire-piensa-en-componer">Leire ya piensa en componer música nueva</a></h3>
         <p>En una charla con Cadena 100 contó que quiere sentarse a escribir canciones nuevas. Sobre una biografía, fue tajante: "No veo que sea el momento".</p>
-        <details><summary>Leer nota</summary><div class="body">
+        <a class="leer" href="#nota/leire-piensa-en-componer">Leer nota</a>
+        <div class="body" hidden>
           <p>Mientras sigue de gira por México con Aquella Niña Tour, Leire contó en una entrevista con Cadena 100 que ya piensa en sentarse a componer música nueva.</p>
           <p>También le preguntaron si escribiría su historia en una biografía, y la respuesta fue clara: por ahora no.</p>
           <p><a href="https://www.cadena100.es/musica/noticias/leire-martinez-piensa-sentarse-componer-nueva-musica-tajante-posibilidad-escribir-historia-biografia-no-veo-sea-momento-20261112_158132.html" target="_blank" rel="noopener">Leé la entrevista completa en Cadena 100</a></p>
-        </div></details>
+        </div>
       </article>
-      <article class="post">
+      <article class="post" data-slug="monterrey-escenario-gnp">
         <img src="img/monterrey-1.jpg" alt="Leire cantando en el Escenario GNP Seguros de Monterrey">
         <span class="meta">Gira · Monterrey · 10 nov 2026</span>
-        <h3>Leire deslumbró en el Escenario GNP Seguros</h3>
+        <h3><a href="#nota/monterrey-escenario-gnp">Leire deslumbró en el Escenario GNP Seguros</a></h3>
         <p>La gira llegó a Monterrey y el club estuvo ahí con la cámara. Subimos 6 fotos de la noche.</p>
-        <details><summary>Leer nota</summary><div class="body">
+        <a class="leer" href="#nota/monterrey-escenario-gnp">Leer nota</a>
+        <div class="body" hidden>
             <p>El martes 10 de noviembre Aquella Niña Tour pasó por el Escenario GNP Seguros de Monterrey, una de las últimas paradas de la gira por México.</p>
             <p>Leire cantó, se rió con el público y compartió escenario con su banda, incluido un momento muy divertido con el guitarrista. Todo eso quedó en las fotos que sacamos para el club.</p>
             <p><a href="#fotos">Ver el álbum de Monterrey</a> · Fotos: Leire de Argentina.</p>
-          </div></details>
+          </div>
       </article>
-      <article class="post">
+      <article class="post" data-slug="cronica-torreon-el-siglo">
         <img src="img/nota-torreon.jpg" alt="Leire con el brazo en alto cantando junto a su guitarrista" style="object-position:40% 30%">
         <span class="meta">Crónica · El Siglo de Torreón · 10 nov 2026 · Foto: El Siglo de Torreón</span>
-        <h3>Aquella niña que hoy conquista escenarios internacionales</h3>
+        <h3><a href="#nota/cronica-torreon-el-siglo">Aquella niña que hoy conquista escenarios internacionales</a></h3>
         <p>El Siglo de Torreón contó cómo fue el show en el Teatro Nazas: temas nuevos, clásicos de La Oreja de Van Gogh y un mensaje de empoderamiento femenino.</p>
-        <details><summary>Leer nota</summary><div class="body">
+        <a class="leer" href="#nota/cronica-torreon-el-siglo">Leer nota</a>
+        <div class="body" hidden>
             <p>El lunes 9 de noviembre Leire se presentó en el Teatro Nazas de Torreón. El público empezó a llegar a las 20:00 y ella salió al escenario a las 20:40, con una banda de dos mujeres y tres hombres.</p>
             <p>Mezcló canciones de <em>Historias de Aquella Niña</em>, como "Cabeza de ratón" y "¿Será diferente?", con temas de su etapa en La Oreja de Van Gogh, como "El último vals" y "Verano". "Aquella niña" fue uno de los momentos más nostálgicos de la noche, y cerró con "Mi nombre".</p>
             <p>Antes de "Su maldición" dio un discurso sobre empoderamiento femenino, y en medio del show saludó a Paula, una fan chiquita que había llevado un cartel.</p>
             <p>La crónica, de Fátima de la Paz, también cuenta la historia de Marlene, una fan de la Ciudad de México que viene siguiendo la gira por varias ciudades y es parte del grupo Los amantes del círculo polar México.</p>
             <p>En una entrevista anterior con el mismo diario, Leire explicó que "Aquí estaré" nace del apoyo que le dieron sus fans desde el principio: "Yo jamás he sentido que fuese la sustituta de alguien". Ahí también dijo que siempre va a agradecer sus 17 años en La Oreja de Van Gogh, pero que hoy está en otro momento.</p>
             <p><a href="https://www.elsiglodetorreon.com.mx/noticia/2026/aquella-nina-que-hoy-conquista-escenarios-internacionales-leire-martinez.html" target="_blank" rel="noopener">Leé la nota completa en El Siglo de Torreón</a></p>
-          </div></details>
+          </div>
       </article>
-      <article class="post">
+      <article class="post" data-slug="entrevista-grupo-animal">
         <img src="img/nota-grupoanimal.jpg" alt="Leire cantando en el escenario con el pelo rojo recogido" style="object-position:40% 25%">
         <span class="meta">Entrevista · Grupo Animal · 6 nov 2026 · Foto: Grupo Animal</span>
-        <h3>"A las mujeres listas se les tiene miedo todavía"</h3>
-        <p>Leire habló con Grupo Animal sobre sus dos años como solista, México, el mariachi y lo que todavía falta en igualdad.</p><details><summary>Leer nota</summary><div class="body">
+        <h3><a href="#nota/entrevista-grupo-animal">"A las mujeres listas se les tiene miedo todavía"</a></h3>
+        <p>Leire habló con Grupo Animal sobre sus dos años como solista, México, el mariachi y lo que todavía falta en igualdad.</p>
+        <a class="leer" href="#nota/entrevista-grupo-animal">Leer nota</a>
+        <div class="body" hidden>
             <p>En una charla con Luis Baylón para Grupo Animal, Leire contó que vive la etapa solista como un proceso de honestidad y trabajo emocional, sin apuro. Dice que se adaptó a los cambios en un 80% y que su equipo es como una familia extendida.</p>
             <p>Habló de cómo se juzga a las mujeres más por su apariencia que por su inteligencia, y de que todavía cuesta aceptar a las que piensan por sí mismas.</p>
             <p>Sobre México, contó que piensa volver dos o tres veces por año, que admira a Rocío Dúrcal y que canta rancheras en sus ratos libres. También nombró a Joy Huerta y Leonel García como artistas con los que le gustaría colaborar, y dijo que prefiere los teatros íntimos y los festivales a los grandes recintos.</p>
             <p>Además repasó su salida de La Oreja de Van Gogh después de 17 años y la importancia de cuidar la salud mental.</p>
             <p><a href="https://grupoanimal.mx/entretenimiento/leire-martinez-solitario-entrevista-mexico-mariachi-mujeres-listas" target="_blank" rel="noopener">Leé la entrevista completa en Grupo Animal</a></p>
-          </div></details>
+          </div>
       </article>
-      <article class="post">
+      <article class="post" data-slug="teatro-metropolitan-cdmx">
         <img src="img/show-rojo.jpg" alt="Leire cantando con luces rojas en el Teatro Metropólitan">
         <span class="meta">Crónica · 3 nov 2026</span>
-        <h3>Así vivimos a Leire en el Teatro Metropólitan</h3>
+        <h3><a href="#nota/teatro-metropolitan-cdmx">Así vivimos a Leire en el Teatro Metropólitan</a></h3>
         <p>Unas dos horas de show en Ciudad de México, con mariachis y una versión a la mexicana de "Aquí estaré".</p>
-        <details><summary>Leer nota</summary><div class="body">
+        <a class="leer" href="#nota/teatro-metropolitan-cdmx">Leer nota</a>
+        <div class="body" hidden>
           <p>El 3 de noviembre arrancó la etapa mexicana de la gira en el Teatro Metropólitan. Nuestro integrante Fede Henríquez (@soyfedehenriquez) estuvo ahí y registró la noche para el club.</p>
           <p>El escenario se fue tiñendo de rojo, azul, violeta y naranja, y el público le devolvió cada estribillo.</p>
           <p>Según Cadena 100, Leire sorprendió con una versión con toque mexicano de "Aquí estaré", uno de los temas centrales de <em>Historias de Aquella Niña</em>. El momento con los mariachis lo tenés en la sección Exclusivo.</p>
           <p>Antes del show nos encontramos con los chicos de Club Leire México. Llevamos nuestra bandera y terminamos todos juntos en la foto: gracias por hacernos lugar y recibirnos como en casa.</p>
           <p><a href="https://www.instagram.com/leiredeargentina/reel/DfVe53AvOCb/" target="_blank" rel="noopener">Ver el reel del show en Instagram</a></p>
-        </div></details>
+        </div>
       </article>
-      <article class="post">
+      <article class="post" data-slug="leire-defiende-a-amaia">
         <img src="img/show-azul.jpg" alt="Leire cantando con luces azules, foto de Leire de Argentina">
         <span class="meta">Actualidad · 6 nov 2026</span>
-        <h3>Leire salió a defender a Amaia Montero</h3>
+        <h3><a href="#nota/leire-defiende-a-amaia">Leire salió a defender a Amaia Montero</a></h3>
         <p>Después de las críticas al físico de Amaia, Leire habló con Europa Press sobre el ensañamiento con las mujeres.</p>
-        <details><summary>Leer nota</summary><div class="body">
+        <a class="leer" href="#nota/leire-defiende-a-amaia">Leer nota</a>
+        <div class="body" hidden>
           <p>Tras su vuelta a La Oreja de Van Gogh, Amaia Montero recibió comentarios sobre su físico por clips de sus conciertos y contó en Instagram que lo estaba pasando muy mal.</p>
           <p>Leire salió a defenderla: le dijo a Europa Press que el bodyshaming se volvió costumbre, que como sociedad estamos siendo muy duros y que el ensañamiento cae sobre todo en las mujeres.</p>
-        </div></details>
+        </div>
       </article>
     </div>
   </div>
@@ -470,6 +544,52 @@ footer p{margin:0;max-width:60ch}
   });
   lb.querySelector('.close').addEventListener('click',function(){lb.close();});
   lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
+})();
+
+(function(){
+  var SITE='https://leiredeargentina.netlify.app/';
+  var view=document.getElementById('nota'),main=document.querySelector('main'),hero=document.querySelector('.hero');
+  var baseTitle=document.title, posts=[].slice.call(document.querySelectorAll('.post[data-slug]'));
+  function $(id){return document.getElementById(id);}
+  posts.forEach(function(p){var i=p.querySelector(':scope > img');if(i)i.addEventListener('click',function(){location.hash='nota/'+p.dataset.slug;});});
+  function shareUrl(slug){return SITE+'notas/'+slug+'.html';}
+  function copy(t,btn){
+    function done(){btn.textContent='¡Link copiado!';btn.classList.add('ok');setTimeout(function(){btn.textContent='Copiar link';btn.classList.remove('ok');},2200);}
+    function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();done();}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb);}else fb();
+  }
+  function shareBar(el,title,slug){
+    var u=shareUrl(slug),e=encodeURIComponent;
+    el.innerHTML='<span class="lbl">Compartir</span>'+
+      '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+e(title+' '+u)+'">WhatsApp</a>'+
+      '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+e(u)+'">Facebook</a>'+
+      '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+e(title)+'&url='+e(u)+'">X</a>'+
+      '<button type="button" class="cp">Copiar link</button>'+
+      (navigator.share?'<button type="button" class="nat">Más opciones</button>':'');
+    el.querySelector('.cp').addEventListener('click',function(){copy(u,this);});
+    var n=el.querySelector('.nat');if(n)n.addEventListener('click',function(){navigator.share({title:title,text:title+' · Leire de Argentina',url:u}).catch(function(){});});
+  }
+  function render(p){
+    var slug=p.dataset.slug,img=p.querySelector(':scope > img'),title=p.querySelector('h3').textContent.trim();
+    $('n-meta').textContent=p.querySelector('.meta').textContent;
+    $('n-title').textContent=title;
+    var lead=p.querySelector('h3 + p');$('n-lead').textContent=lead?lead.textContent:'';
+    $('n-img').src=img.getAttribute('src');$('n-img').alt=img.alt;$('n-img').style.objectPosition=img.style.objectPosition||'50% 25%';
+    $('n-body').innerHTML=p.querySelector('.body').innerHTML;
+    shareBar($('n-share-top'),title,slug);shareBar($('n-share-end'),title,slug);
+    var i=posts.indexOf(p),others=posts.slice(i+1).concat(posts.slice(0,i)).slice(0,3);
+    $('n-mas').innerHTML=others.map(function(o){var oi=o.querySelector(':scope > img');
+      return '<li><a href="#nota/'+o.dataset.slug+'"><img src="'+oi.getAttribute('src')+'" alt="" style="object-position:'+(oi.style.objectPosition||'50% 25%')+'"><span><small>'+o.querySelector('.meta').textContent.split(' · Foto')[0]+'</small><strong>'+o.querySelector('h3').textContent.trim()+'</strong></span></a></li>';}).join('');
+    document.title=title+' · Leire de Argentina';
+  }
+  function route(){
+    var m=location.hash.match(/^#nota\/([\w-]+)/),p=m&&document.querySelector('.post[data-slug="'+m[1]+'"]');
+    if(p){render(p);view.hidden=false;main.hidden=true;hero.hidden=true;window.scrollTo(0,0);return;}
+    var wasOpen=!view.hidden;
+    view.hidden=true;main.hidden=false;hero.hidden=false;document.title=baseTitle;
+    if(wasOpen){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);}
+  }
+  window.addEventListener('hashchange',route);route();
 })();
 </script>
 
