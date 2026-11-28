@@ -201,6 +201,19 @@ footer p{margin:0;max-width:60ch}
 }
 @media (prefers-reduced-motion:reduce){.post details summary::after{transition:none}}
 
+
+/* Fechas compactas, debajo de las noticias */
+.dates .date{grid-template-columns:62px minmax(0,1fr) auto;gap:14px;padding:10px 4px}
+.dates .date .d{font-size:22px}
+.dates .date .d small{font-size:10px}
+.dates .date h3{font-size:16px}
+.dates .date .v{font-size:14px}
+.dates .date .go{font-size:11px;padding:9px 12px}
+.dates .date.past{display:none}
+.dates.show-past .date.past{display:grid}
+.past-toggle{margin-top:12px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--wine);font:700 11px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.past-toggle:hover{border-color:var(--wine)}
+@media (max-width:560px){.dates .date{grid-template-columns:52px minmax(0,1fr)}.dates .date .d{font-size:19px}}
 /* Blog: cada nota abre en su propia página, con botones para compartir */
 .post h3 a{color:inherit;text-decoration:none}
 .post h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
@@ -244,8 +257,8 @@ footer p{margin:0;max-width:60ch}
   <div class="wrap">
     <a href="#inicio" aria-label="Inicio"><img src="img/logo-white.png" alt="Leire Argentina"></a>
     <ul>
-      <li><a href="#fechas">Fechas</a></li>
       <li><a href="#notas">Notas</a></li>
+      <li><a href="#fechas">Fechas</a></li>
       <li><a href="#fotos">Fotos</a></li>
       <li><a href="#exclusivo">Exclusivo</a></li>
       <li><a href="#karaoke">Karaoke</a></li>
@@ -257,17 +270,17 @@ footer p{margin:0;max-width:60ch}
   <div class="wrap">
     <div>
       <img class="hero-logo" src="img/logo-white.png" alt="Leire Argentina">
-      <p class="eyebrow" style="color:var(--gold)">Aquella Niña Tour · Monterrey · 10 de noviembre de 2026</p>
-      <h1 style="margin-top:12px">Leire deslumbró en el <em>Escenario GNP Seguros</em> de Monterrey</h1>
-      <p>La gira por México sigue y el club estuvo ahí con la cámara. Mirá las fotos de la noche, enterate de las últimas noticias y de las fechas que quedan.</p>
+      <p class="eyebrow" style="color:var(--gold)">Cierre de gira · Madrid · 17 de abril de 2027</p>
+      <h1 style="margin-top:12px">Qué viene para Leire en 2027: <em>La noche de aquella niña</em></h1>
+      <p>Terminó la gira por México y se viene el gran cierre en el Palacio Vistalegre de Madrid. Enterate qué se viene, incluida la música nueva.</p>
       <div class="btns">
-        <a class="btn btn-gold" href="#fotos">Ver las fotos</a>
+        <a class="btn btn-gold" href="#nota/que-viene-para-leire-en-2027">Leer la nota</a>
         <a class="btn btn-ghost" href="#fechas">Próximas fechas</a>
       </div>
     </div>
     <figure class="hero-media" style="margin:0">
-      <img src="img/monterrey-1.jpg" alt="Leire cantando en el Escenario GNP Seguros de Monterrey">
-      <figcaption>Monterrey, 10 de noviembre · Foto: Leire de Argentina</figcaption>
+      <img src="img/noche-aquella-nina.jpg" alt="Afiche de La noche de aquella niña: Leire de perfil, Palacio Vistalegre, Madrid, 17 de abril de 2027" style="aspect-ratio:3/4;object-position:50% 30%">
+      <figcaption>Madrid, 17 de abril de 2027 · Afiche oficial</figcaption>
     </figure>
   </div>
 </header>
@@ -287,29 +300,8 @@ footer p{margin:0;max-width:60ch}
 </article>
 
 <main>
-<section id="fechas">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">Aquella Niña Tour</p><h2>Próximas fechas</h2></div>
-      <p>Lo que queda de la gira por México y lo ya anunciado en España.</p>
-    </div>
-    <ul class="dates" id="dates">
-      <li class="date" data-date="2026-11-05"><div class="d">05<small>NOV</small></div><div><h3>Ciudad Juárez, México</h3><div class="v">Aquella Niña Tour</div></div><a class="go" href="https://www.instagram.com/leiredeargentina/p/DfZ5Ekcke-w/" target="_blank" rel="noopener">Fotos</a></li>
-      <li class="date" data-date="2026-11-06"><div class="d">06<small>NOV</small></div><div><h3>Tijuana, México</h3><div class="v">El Foro</div></div><a class="go" href="https://www.songkick.com/artists/10139755-leire-martinez/calendar" target="_blank" rel="noopener">Info</a></li>
-      <li class="date" data-date="2026-11-09"><div class="d">09<small>NOV</small></div><div><h3>Torreón, México</h3><div class="v">Teatro Nazas</div></div><a class="go" href="https://www.songkick.com/artists/10139755-leire-martinez/calendar" target="_blank" rel="noopener">Info</a></li>
-      <li class="date" data-date="2026-11-10"><div class="d">10<small>NOV</small></div><div><h3>Monterrey, México</h3><div class="v">Escenario GNP Seguros · 21:00 · de $700 a $3.000 MXN</div></div><a class="go" href="https://www.ticketmaster.com.mx/leire-martinez-boletos/artist/4124479" target="_blank" rel="noopener">Entradas</a></li>
-      <li class="date" data-date="2026-11-12"><div class="d">12<small>NOV</small></div><div><h3>Veracruz, México</h3><div class="v">Teatro de la Reforma · 21:00</div></div><a class="go" href="https://www.eticket.mx/masinformacion.aspx?idevento=35844" target="_blank" rel="noopener">Entradas</a></li>
-      <li class="date" data-date="2026-11-13"><div class="d">13<small>NOV</small></div><div><h3>Puebla, México</h3><div class="v">Centro Cultural Universitario BUAP</div></div><a class="go" href="https://www.songkick.com/artists/10139755-leire-martinez/calendar" target="_blank" rel="noopener">Info</a></li>
-      <li class="date" data-date="2026-11-15"><div class="d">15<small>NOV</small></div><div><h3>Mérida, México</h3><div class="v">Auditorio Coca Cola La Isla · 19:00</div></div><a class="go" href="https://www.tusboletos.mx/evento/leire-martinez-aquella-ninia-tour-merida" target="_blank" rel="noopener">Entradas</a></li>
-      <li class="date" data-date="2026-11-16"><div class="d">16<small>NOV</small></div><div><h3>Cancún, México</h3><div class="v">Teatro de Cancún</div></div><a class="go" href="https://www.songkick.com/artists/10139755-leire-martinez/calendar" target="_blank" rel="noopener">Info</a></li>
-      <li class="date" data-date="2027-04-17"><div class="d">17<small>ABR 27</small></div><div><h3>Madrid, España · cierre de gira</h3><div class="v">Palacio Vistalegre · “La noche de aquella niña” · 21:00 · Enterticket</div></div><a class="go" href="https://www.songkick.com/artists/10139755-leire-martinez/calendar" target="_blank" rel="noopener">Info</a></li>
-      <li class="date" data-date="2027-06-25"><div class="d">25<small>JUN 27</small></div><div><h3>Valladolid, España</h3><div class="v">Pingüinos Arena</div></div><a class="go" href="https://www.sonymusic.es/artista/leire-martinez/" target="_blank" rel="noopener">Info</a></li>
-    </ul>
-    <p class="note">Fechas tomadas de Songkick, Sony Music, la prensa y las boleteras. La gira también pasa por Querétaro; sumamos la fecha cuando esté confirmada. Confirmá horario y venue en la boletera antes de comprar. ¿Fecha en Argentina? Apenas se anuncie, la vas a ver acá primero.</p>
-  </div>
-</section>
 
-<section id="notas" style="padding-top:0">
+<section id="notas">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Noticias y novedades</p><h2>Lo último</h2></div>
@@ -443,6 +435,29 @@ footer p{margin:0;max-width:60ch}
   </div>
 </section>
 
+<section id="fechas" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Aquella Niña Tour</p><h2>Próximas fechas</h2></div>
+      <p>Lo que viene de Aquella Niña Tour.</p>
+    </div>
+    <ul class="dates" id="dates">
+      <li class="date" data-date="2026-11-05"><div class="d">05<small>NOV</small></div><div><h3>Ciudad Juárez, México</h3><div class="v">Aquella Niña Tour</div></div><a class="go" href="https://www.instagram.com/leiredeargentina/p/DfZ5Ekcke-w/" target="_blank" rel="noopener">Fotos</a></li>
+      <li class="date" data-date="2026-11-06"><div class="d">06<small>NOV</small></div><div><h3>Tijuana, México</h3><div class="v">El Foro</div></div><a class="go" href="https://www.songkick.com/artists/10139755-leire-martinez/calendar" target="_blank" rel="noopener">Info</a></li>
+      <li class="date" data-date="2026-11-09"><div class="d">09<small>NOV</small></div><div><h3>Torreón, México</h3><div class="v">Teatro Nazas</div></div><a class="go" href="https://www.songkick.com/artists/10139755-leire-martinez/calendar" target="_blank" rel="noopener">Info</a></li>
+      <li class="date" data-date="2026-11-10"><div class="d">10<small>NOV</small></div><div><h3>Monterrey, México</h3><div class="v">Escenario GNP Seguros · 21:00 · de $700 a $3.000 MXN</div></div><a class="go" href="https://www.ticketmaster.com.mx/leire-martinez-boletos/artist/4124479" target="_blank" rel="noopener">Entradas</a></li>
+      <li class="date" data-date="2026-11-12"><div class="d">12<small>NOV</small></div><div><h3>Veracruz, México</h3><div class="v">Teatro de la Reforma · 21:00</div></div><a class="go" href="https://www.eticket.mx/masinformacion.aspx?idevento=35844" target="_blank" rel="noopener">Entradas</a></li>
+      <li class="date" data-date="2026-11-13"><div class="d">13<small>NOV</small></div><div><h3>Puebla, México</h3><div class="v">Centro Cultural Universitario BUAP</div></div><a class="go" href="https://www.songkick.com/artists/10139755-leire-martinez/calendar" target="_blank" rel="noopener">Info</a></li>
+      <li class="date" data-date="2026-11-15"><div class="d">15<small>NOV</small></div><div><h3>Mérida, México</h3><div class="v">Auditorio Coca Cola La Isla · 19:00</div></div><a class="go" href="https://www.tusboletos.mx/evento/leire-martinez-aquella-ninia-tour-merida" target="_blank" rel="noopener">Entradas</a></li>
+      <li class="date" data-date="2026-11-16"><div class="d">16<small>NOV</small></div><div><h3>Cancún, México</h3><div class="v">Teatro de Cancún</div></div><a class="go" href="https://www.songkick.com/artists/10139755-leire-martinez/calendar" target="_blank" rel="noopener">Info</a></li>
+      <li class="date" data-date="2027-04-17"><div class="d">17<small>ABR 27</small></div><div><h3>Madrid, España · cierre de gira</h3><div class="v">Palacio Vistalegre · “La noche de aquella niña” · 21:00 · Enterticket</div></div><a class="go" href="https://www.songkick.com/artists/10139755-leire-martinez/calendar" target="_blank" rel="noopener">Info</a></li>
+      <li class="date" data-date="2027-06-25"><div class="d">25<small>JUN 27</small></div><div><h3>Valladolid, España</h3><div class="v">Pingüinos Arena</div></div><a class="go" href="https://www.sonymusic.es/artista/leire-martinez/" target="_blank" rel="noopener">Info</a></li>
+    </ul>
+    <button type="button" class="past-toggle" id="past-toggle">Ver fechas pasadas</button>
+    <p class="note">Fechas de Songkick, Sony Music, la prensa y las boleteras. Confirmá en la boletera antes de comprar. ¿Fecha en Argentina? Apenas se anuncie, la vas a ver acá primero.</p>
+  </div>
+</section>
+
 
 <section id="fotos" style="padding-top:0">
   <div class="wrap">
@@ -537,6 +552,9 @@ footer p{margin:0;max-width:60ch}
     if(d<today){li.classList.add('past');}
     else if(!document.querySelector('#dates .next')){li.classList.add('next');li.querySelector('h3').insertAdjacentHTML('beforeend','<span class="tag">Próxima</span>');}
   });
+  var pt=document.getElementById('past-toggle'),dl=document.getElementById('dates');
+  if(pt){var np=dl.querySelectorAll('.past').length;if(!np)pt.hidden=true;pt.textContent='Ver fechas pasadas ('+np+')';
+    pt.addEventListener('click',function(){var on=dl.classList.toggle('show-past');pt.textContent=on?'Ocultar fechas pasadas':'Ver fechas pasadas ('+np+')';});}
   var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
   document.querySelectorAll('#fotos .grid button').forEach(function(b){
     b.addEventListener('click',function(){var i=b.querySelector('img');img.src=i.src;img.alt=i.alt;cap.textContent=b.dataset.cap||'';
