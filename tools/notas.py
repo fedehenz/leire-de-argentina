@@ -2,7 +2,7 @@
 para WhatsApp/Facebook/X que redirigen a la nota dentro del sitio."""
 import re, sys, os, html as H
 
-SITE = 'https://leiredeargentina.netlify.app/'
+SITE = 'https://leire.com.ar/'
 root = sys.argv[1]
 src = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
 os.makedirs(os.path.join(root, 'notas'), exist_ok=True)
