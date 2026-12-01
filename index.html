@@ -275,6 +275,14 @@ footer p{margin:0;max-width:60ch}
 #nota .mas a:hover strong{color:var(--wine)}
 </style>
 
+<script>
+/* Google Analytics 4: solo en la web publicada (leire.com.ar y Netlify) */
+(function(){var h=location.hostname;window.track=function(n,p){if(window.gtag)gtag('event',n,p||{});};
+if(!/(^|\.)leire\.com\.ar$|^leiredeargentina\.netlify\.app$/.test(h))return;
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-ZX1VSKQSK4';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-ZX1VSKQSK4');})();
+</script>
+
 <nav class="nav" aria-label="Secciones">
   <div class="wrap">
     <a href="#inicio" aria-label="Inicio"><img src="img/logo-white.png" alt="Leire Argentina"></a>
@@ -660,8 +668,9 @@ footer p{margin:0;max-width:60ch}
       '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+e(title)+'&url='+e(u)+'">X</a>'+
       '<button type="button" class="cp">Copiar link</button>'+
       (navigator.share?'<button type="button" class="nat">Más opciones</button>':'');
-    el.querySelector('.cp').addEventListener('click',function(){copy(u,this);});
-    var n=el.querySelector('.nat');if(n)n.addEventListener('click',function(){navigator.share({title:title,text:title+' · Leire de Argentina',url:u}).catch(function(){});});
+    el.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){track('share',{method:a.textContent,content_type:'nota',item_id:slug});});});
+    el.querySelector('.cp').addEventListener('click',function(){copy(u,this);track('share',{method:'Copiar link',content_type:'nota',item_id:slug});});
+    var n=el.querySelector('.nat');if(n)n.addEventListener('click',function(){track('share',{method:'Compartir del celular',content_type:'nota',item_id:slug});navigator.share({title:title,text:title+' · Leire de Argentina',url:u}).catch(function(){});});
   }
   function render(p){
     var slug=p.dataset.slug,img=p.querySelector(':scope > img'),title=p.querySelector('h3').textContent.trim();
@@ -678,7 +687,7 @@ footer p{margin:0;max-width:60ch}
   }
   function route(){
     var m=location.hash.match(/^#nota\/([\w-]+)/),p=m&&document.querySelector('.post[data-slug="'+m[1]+'"]');
-    if(p){render(p);view.hidden=false;main.hidden=true;hero.hidden=true;window.scrollTo(0,0);return;}
+    if(p){render(p);track('abrir_nota',{nota:p.dataset.slug,titulo:p.querySelector('h3').textContent.trim()});view.hidden=false;main.hidden=true;hero.hidden=true;window.scrollTo(0,0);return;}
     var wasOpen=!view.hidden;
     view.hidden=true;main.hidden=false;hero.hidden=false;document.title=baseTitle;
     if(wasOpen){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0);}
@@ -687,7 +696,7 @@ footer p{margin:0;max-width:60ch}
 })();
 
 (function(){
-  function load(p,autoplay){var id=p.dataset.id;p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1'+(autoplay?'&autoplay=1':'')+'" title="Video de YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
+  function load(p,autoplay){var id=p.dataset.id;var it=document.querySelector('.pl-item[data-player="'+p.id+'"][data-id="'+id+'"]');track('reproducir_video',{seccion:p.id==='yt-live'?'En vivo':'Karaoke',video:it?it.dataset.title:id});p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1'+(autoplay?'&autoplay=1':'')+'" title="Video de YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
   document.querySelectorAll('.yt').forEach(function(p){p.addEventListener('click',function(e){if(e.target.closest('.yt-play'))load(p,true);});});
   document.querySelectorAll('.pl-item').forEach(function(b){b.addEventListener('click',function(){
     var p=document.getElementById(b.dataset.player);p.dataset.id=b.dataset.id;load(p,true);
